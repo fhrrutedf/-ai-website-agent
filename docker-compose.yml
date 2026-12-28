@@ -1,0 +1,12 @@
+services:
+  agent:
+    build: .
+    ports:
+      - "4174:4174"
+    env_file:
+      - .env
+    volumes:
+      - ./output:/app/output
+    # Chromium يحتاج ذاكرة مشتركة أكبر من الافتراضي
+    shm_size: "512mb"
+    restart: unless-stopped

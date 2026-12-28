@@ -1,0 +1,18 @@
+{
+  "name": "ai-website-agent",
+  "version": "0.1.0",
+  "description": "وكيل يجرّب الموقع كزبون بمتصفح حقيقي ولقطات موبايل، مع تشخيص ذكاء اصطناعي اختياري بمفتاحك",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node scripts/check.js"
+  },
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
