@@ -232,6 +232,39 @@
   details button.test{background:var(--red);color:#fff;border-color:var(--red);font-weight:800}
   details button.test:disabled{opacity:.6;cursor:wait}
 
+  /* طبقة البزنس بعد النتيجة: تأهيل اختياري وباقة مقترحة واعتراضات */
+  .biz{border-color:var(--red);background:linear-gradient(180deg,var(--red-soft),#fff 55%)}
+  .biz h3{margin-bottom:6px}
+  .qual-group{margin-top:16px}
+  .qual-group b{display:block;font-family:var(--head);font-size:15px;margin-bottom:8px}
+  .qual-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .qual-chip{background:#fff;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+             padding:9px 17px;font-size:14.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .qual-chip:hover{color:var(--red-deep);border-color:var(--red)}
+  .qual-chip.active{background:var(--red);color:#fff;border-color:var(--red);font-weight:800}
+  .pkg{border:1.5px solid var(--red);border-radius:16px;padding:20px;margin-top:20px;background:#fff}
+  .pkg .pkg-kicker{font-size:13px;font-weight:800;color:var(--red-deep)}
+  .pkg h4{margin:2px 0 6px;font-size:21px;font-family:var(--head)}
+  .pkg p{margin:0 0 10px;color:var(--muted);font-size:15px}
+  .pkg ul{margin:0 0 6px}
+  .biz-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .biz-cta a.wa-main{background:var(--wa);color:#fff;font-weight:800;font-family:var(--head);
+                     padding:15px 26px;border-radius:14px;font-size:16px}
+  .biz-cta a.wa-main:hover{text-decoration:none;opacity:.92}
+  .biz-cta a.explorer{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700;
+                       padding:14px 22px;border-radius:14px;font-size:15px}
+  .biz-cta a.explorer:hover{border-color:var(--red);color:var(--red-deep);text-decoration:none}
+  .objections{margin-top:20px}
+  .objections details{background:#fff;margin-bottom:10px}
+  .objections summary{font-size:15px}
+  .objections p{margin:10px 0 2px;color:var(--muted);font-size:14.5px}
+  .result-cta a.explorer{display:inline-block;margin-top:14px;color:#d8cdd0;font-size:15px;
+                         border:1px solid #4a3f42;border-radius:999px;padding:10px 22px}
+  .result-cta a.explorer:hover{color:#fff;border-color:#fff;text-decoration:none}
+  .cta-band a.explorer{display:inline-block;margin-top:16px;color:#d8cdd0;font-size:15px;
+                       border:1px solid #4a3f42;border-radius:999px;padding:10px 22px}
+  .cta-band a.explorer:hover{color:#fff;border-color:#fff;text-decoration:none}
+
   /* تقرير PDF: نطبع النتيجة بس، بتنسيق نظيف */
   @media print{
     header,.hero,main,footer,.result-cta,.contact-box,.no-print{display:none !important}
@@ -415,6 +448,8 @@
     <p>أنا نواف البوسطة، مدرب ذكاء اصطناعي. ببني أدوات أتمتة ووكلاء للشركات والأفراد،
        وبعلّم فرقاً كيف تستخدم الذكاء الاصطناعي بشغلها اليومي.</p>
     <a class="btn" href="https://www.manasadigital.com/" target="_blank" rel="noopener">احجز استشارة من موقعي</a>
+    <br><a class="explorer" href="https://www.manasadigital.com/" target="_blank" rel="noopener"
+       onclick="track('explorer_click')">لسا عم تستكشف؟ شوف خدمات نواف أولاً، بلا أي التزام</a>
   </div>
 </main>
 
@@ -447,6 +482,14 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
+
+// أحداث قمع باسم الحدث فقط، بلا أي بيانات: لا موقع الزائر ولا علامته ولا
+// تأهيله. بتشتغل بس إذا ركّب صاحب الأداة Plausible أو gtag على الصفحة،
+// وبدونهما هي لا شيء. ما في قياس يعمل حالياً، وهاد مقصود وموثق بـBUSINESS.md.
+function track(name) {
+  try { if (typeof window.plausible === 'function') window.plausible(name); } catch { /* قياس اختياري */ }
+  try { if (typeof window.gtag === 'function') window.gtag('event', name); } catch { /* قياس اختياري */ }
+}
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
@@ -599,6 +642,7 @@ document.querySelectorAll('.chip').forEach((chip) => {
 
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  track('check_started');
   $('go').disabled = true;
   $('go').textContent = 'الوكيل عم يجرّب موقعك…';
   $('report').innerHTML = '';
@@ -612,8 +656,10 @@ $('form').addEventListener('submit', async (e) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'تعذّر الفحص');
     $('status').textContent = '';
+    track('check_completed');
     render(data);
   } catch (err) {
+    track('check_failed');
     $('status').innerHTML = '<span class="bad">' + esc(err.message) + '</span>';
   } finally {
     $('go').disabled = false;
@@ -691,12 +737,13 @@ function fixesHtml(r) {
       + '<p>المشكلة: ' + esc(f.problem) + '<br>' + esc(f.why) + '</p>'
       + '<pre class="' + (f.ar ? 'ar' : '') + '">' + esc(f.code) + '</pre>'
       + '<div class="btn-row no-print"><button type="button" onclick="copyFix(' + i + ', this)">انسخ الحل</button>'
-      + '<a class="install" target="_blank" rel="noopener" href="' + NAWAF_WA
+      + '<a class="install" target="_blank" rel="noopener" onclick="track(\'whatsapp_install_click\')" href="' + NAWAF_WA
       + encodeURIComponent('مرحباً نواف، فحصت موقعي ' + (r.finalUrl || '') + ' بأداتك، وبدي تركّب لي حل: '
         + f.title + ' (المشكلة: ' + f.problem + ')') + '">ركّبها لي</a></div></div>').join('')
     + '</div>';
 }
 async function copyFix(i, btn) {
+  track('fix_copied');
   const code = (window.__fixes || [])[i]?.code || '';
   try {
     await navigator.clipboard.writeText(code);
@@ -711,6 +758,145 @@ async function copyFix(i, btn) {
     btn.textContent = 'اننسخ الحل';
   }
   setTimeout(() => { btn.textContent = 'انسخ الحل'; }, 2500);
+}
+
+// ===== طبقة البزنس بعد النتيجة =====
+// تأهيل خفيف اختياري، باقة مقترحة من خدمات نواف البوسطة حسب دليل الفحص،
+// ورسالة واتساب «ملف عميل» منظمة. ما في شي محجوب، وما في أسعار ولا وعود:
+// السعر والمدة يتحددان بالاستشارة التعريفية المجانية حسب حجم الشغل.
+const QUAL_GROUPS = [
+  { key: 'sector', label: 'شو قطاعك؟', options: ['عيادة أو صحة', 'متجر أو تجارة', 'مطعم أو ضيافة', 'معهد أو مركز تدريب', 'شركة أو خدمات', 'غير هيك'] },
+  { key: 'goal', label: 'شو هدفك الأقرب؟', options: ['حجوزات أكثر', 'مبيعات أكثر', 'ردود أسرع على الزبائن', 'تخفيف الشغل اليدوي', 'تدريب الفريق على الذكاء الاصطناعي'] },
+  { key: 'timing', label: 'إمتى ناوي تتحرك؟', options: ['هالأسبوع', 'هالشهر', 'عم استكشف بس'] },
+];
+const PACKAGES = {
+  automation: { name: 'أتمتة أعمال وربط أدوات',
+    includes: ['ربط موقعك بواتساب والنموذج حتى يوصل الطلب لمكان واحد واضح',
+      'تأكيد ومتابعة تلقائية للزبون بعد الحجز أو الطلب',
+      'تقليل الإدخال اليدوي المتكرر عندك أو عند فريقك'] },
+  agent: { name: 'وكيل ذكي للرد والحجز',
+    includes: ['وكيل يرد على الأسئلة المتكررة بلغة زبائنك',
+      'يجمع بيانات الحجز أو الطلب خطوة خطوة',
+      'يحوّل المحادثة لإنسان عند الحاجة، بدل ما يخمّن'] },
+  companies: { name: 'حلول شركات ومعاهد',
+    includes: ['أتمتة التسجيل أو الحجز والمتابعة داخل شغلك',
+      'ربط أدوات الفريق حتى ما تضيع الطلبات بين القنوات',
+      'تدريب الفريق على النظام الجديد حتى يشتغل بلا اعتماد دائم على حدا'] },
+  training: { name: 'تدريب ذكاء اصطناعي وأتمتة للفريق',
+    includes: ['تدريب عملي على أدوات الذكاء الاصطناعي بشغلكم اليومي',
+      'أمثلة وتمارين من نشاطكم أنتم، مو أمثلة عامة',
+      'خطة تطبيق واضحة بعد التدريب'] },
+};
+function packageFor(r, qual) {
+  const problems = [r.stuckPoint || '', ...(r.frictions || [])].join(' ');
+  let key = 'automation';
+  if (qual.goal === 'تدريب الفريق على الذكاء الاصطناعي') key = 'training';
+  else if ((qual.sector === 'معهد أو مركز تدريب' || qual.sector === 'شركة أو خدمات')
+      && (qual.goal === 'تخفيف الشغل اليدوي' || qual.goal === 'ردود أسرع على الزبائن')) key = 'companies';
+  else if (qual.goal === 'ردود أسرع على الزبائن') key = 'agent';
+  else if (/واتساب|تواصل|رد/.test(problems) && qual.goal !== 'حجوزات أكثر' && qual.goal !== 'مبيعات أكثر') key = 'agent';
+  const pkg = PACKAGES[key];
+  let reason;
+  if (r.stuckPoint) reason = 'لأن الوكيل تعثر عند: ' + r.stuckPoint;
+  else if ((r.frictions || []).length) reason = 'لأن أهم احتكاك ظهر بالفحص: ' + r.frictions[0];
+  else reason = 'لأن الوكيل وصل إلى ' + (r.reached || 'هدف المهمة') + ' بعلامة ' + r.score
+    + '/100 وما ظهر احتكاك واضح، فهاي خطوة تالية خفيفة مو إصلاح عاجل';
+  if (qual.goal) reason += '، والهدف المختار: ' + qual.goal;
+  if (qual.sector) reason += '، والقطاع: ' + qual.sector;
+  return { key, name: pkg.name, includes: pkg.includes, reason };
+}
+function qualText(qual) {
+  const parts = QUAL_GROUPS.filter((g) => qual[g.key])
+    .map((g) => g.label.replace('؟', '') + ': ' + qual[g.key]);
+  return parts.length ? parts.join(' | ') : 'ما عبّيت التأهيل الاختياري';
+}
+// رسالة «ملف عميل» منظمة: كل شي شافه الزائر بنتيجته، بلا بيانات مخفية
+function clientFileText(r) {
+  r = r || window.__lastReport || {};
+  const qual = window.__qual || {};
+  const pkg = packageFor(r, qual);
+  const frictions = (r.frictions || []).slice(0, 3);
+  return 'مرحباً نواف، فحصت موقعي بأداتك وبدي نصلح نقطة التعثر.\n'
+    + '— ملف عميل من أداة الفحص —\n'
+    + 'الموقع: ' + (r.finalUrl || '') + '\n'
+    + 'المهمة اللي جرّبها الوكيل: ' + (r.mission?.label || '') + '\n'
+    + 'علامة الرحلة: ' + r.score + '/100\n'
+    + (r.reached ? 'وصل الوكيل إلى: ' + r.reached + ' بعد ' + r.clicks + ' ضغطات\n'
+                 : 'نقطة التعثر: ' + (r.stuckPoint || 'غير محددة') + '\n')
+    + 'أهم الاحتكاكات: ' + (frictions.length ? '\n' + frictions.map((f) => '• ' + f).join('\n')
+                                               : 'ما ظهر احتكاك واضح بالفحص') + '\n'
+    + 'الباقة المقترحة من الأداة: ' + pkg.name + '\n'
+    + 'ليش: ' + pkg.reason + '\n'
+    + 'التأهيل: ' + qualText(qual) + '\n'
+    + 'أطلب استشارة تعريفية مجانية 30 دقيقة لنحسم أصغر خطوة أولى.';
+}
+function explorerText(r) {
+  r = r || window.__lastReport || {};
+  return 'مرحباً نواف، فحصت موقعي ' + (r.finalUrl || '') + ' بأداتك وطلعت علامته '
+    + r.score + '/100'
+    + (r.stuckPoint ? '، ونقطة التعثر: ' + r.stuckPoint : '')
+    + '.\nلسا عم استكشف ومو جاهز أشتري شي. بدي خطوة أولى وحدة أقدر أعملها بنفسي، '
+    + 'وإذا ناسبتني برجع لك. رد عليّ بالخطوة بس.';
+}
+function pickQual(btn) {
+  const group = btn.dataset.qualGroup;
+  const value = btn.dataset.qualValue;
+  window.__qual = window.__qual || {};
+  const turningOff = window.__qual[group] === value;
+  if (turningOff) delete window.__qual[group]; else window.__qual[group] = value;
+  document.querySelectorAll('[data-qual-group="' + group + '"]').forEach((b) =>
+    b.classList.toggle('active', !turningOff && b === btn));
+  track('qualification_selected');
+  updateBizLinks();
+}
+function updateBizLinks() {
+  const r = window.__lastReport;
+  if (!r) return;
+  const pkg = packageFor(r, window.__qual || {});
+  if ($('pkgName')) $('pkgName').textContent = pkg.name;
+  if ($('pkgReason')) $('pkgReason').textContent = 'ليش هاي بالذات؟ ' + pkg.reason + '.';
+  if ($('pkgIncludes')) $('pkgIncludes').innerHTML = pkg.includes.map((i) => '<li>' + esc(i) + '</li>').join('');
+  document.querySelectorAll('[data-biz-wa]').forEach((a) => { a.href = NAWAF_WA + encodeURIComponent(clientFileText(r)); });
+  document.querySelectorAll('[data-explorer-wa]').forEach((a) => { a.href = NAWAF_WA + encodeURIComponent(explorerText(r)); });
+}
+function businessHtml(r) {
+  window.__qual = {};
+  const pkg = packageFor(r, {});
+  const qualHtml = QUAL_GROUPS.map((g) =>
+    '<div class="qual-group"><b>' + esc(g.label) + '</b><div class="qual-chips">'
+    + g.options.map((o) => '<button type="button" class="qual-chip" data-qual-group="' + g.key
+        + '" data-qual-value="' + esc(o) + '" onclick="pickQual(this)">' + esc(o) + '</button>').join('')
+    + '</div></div>').join('');
+  const objections = [
+    ['عندي موقع شغال، ليش أصلح شي؟',
+     'العلامة مو حكم على شغلك، هي تجربة زبون واحد بمهمة وحدة. إذا وصل الوكيل وما ظهر احتكاك، ما في داعي تشتري شي. وإذا تعثر، الإصلاح بيبدأ من نقطة التعثر اللي شفتها بلقطاتها، مو من إعادة بناء الموقع.'],
+    ['كم السعر؟',
+     'ما في سعر ثابت معلن هون لأن حجم الشغل بيختلف من موقع لآخر، وأي رقم قبل فهم شغلك بيكون تخميناً. الاستشارة التعريفية مجانية 30 دقيقة، وبعدها بتعرف النطاق والتكلفة قبل أي التزام.'],
+    ['ما عندي وقت ولا فريق تقني',
+     'هاد بالضبط سبب الاستشارة: نحسم أصغر خطوة أولى تناسب وقتك، والتنفيذ والمدة بينتفق عليهم قبل البدء. ما بنوعدك بمدة هون لأنها بتعتمد على موقعك وأدواتك الحالية.'],
+    ['خايف الأتمتة أو الوكيل يرد غلط على زبائني',
+     'خوف بمحله، ولهيك البداية الصح مهمة ضيقة وواضحة الحدود: شو بيرد عليه الوكيل، وشو بيتحول لإنسان فوراً. هالحدود بتنحسم معك بالاستشارة قبل أي تركيب.'],
+    ['هل نتيجتي محجوبة لين أعطي رقمي؟',
+     'لا. نتيجتك وإصلاحاتك الجاهزة ظاهرة كاملة فوق، والتأهيل هون اختياري وما بيغيّر شي بالنتيجة. اختياراتك ما بتنحفظ على خادم، بتروح بس داخل رسالة واتساب أنت بتبعتها بنفسك إذا ضغطت الزر.'],
+  ].map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('');
+  return '<div class="card biz no-print"><h3>خطوتك الجاية، على قدّ نتيجتك</h3>'
+    + '<p class="note">ثلاثة أسئلة اختيارية بتخلي اقتراحنا أدق، وما بتحجب شي: نتيجتك كاملة فوق سواء جاوبت أو لا، '
+    + 'واختياراتك ما بتنحفظ عندنا، بتروح بس برسالة واتساب إذا أنت بعتّها.</p>'
+    + qualHtml
+    + '<div class="pkg"><span class="pkg-kicker">باقة مقترحة من خدمات نواف البوسطة، بلا سعر معلن</span>'
+    + '<h4 id="pkgName">' + esc(pkg.name) + '</h4>'
+    + '<p id="pkgReason">ليش هاي بالذات؟ ' + esc(pkg.reason) + '.</p>'
+    + '<ul id="pkgIncludes">' + pkg.includes.map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul>'
+    + '<p class="note">السعر والمدة يتحددان بالاستشارة التعريفية المجانية (30 دقيقة) حسب حجم الشغل، '
+    + 'وما في التزام بعدها.</p>'
+    + '<div class="biz-cta"><a class="wa-main" data-biz-wa target="_blank" rel="noopener" '
+    + 'onclick="track(\'whatsapp_client_file_click\')" href="' + NAWAF_WA + encodeURIComponent(clientFileText(r))
+    + '">ابعت ملف العميل واتساب واحجز الاستشارة</a>'
+    + '<a class="explorer" data-explorer-wa target="_blank" rel="noopener" '
+    + 'onclick="track(\'explorer_click\')" href="' + NAWAF_WA + encodeURIComponent(explorerText(r))
+    + '">لسا عم استكشف، بدي خطوة أولى بس</a></div></div>'
+    + '<div class="objections"><h3 style="font-size:18px;margin:0 0 12px">أسئلة بتخطر على بالك، بأجوبة صادقة</h3>'
+    + objections + '</div></div>';
 }
 
 function render(r) {
@@ -790,11 +976,14 @@ function render(r) {
   } else html += '<p class="note">عم نشخّص بمفتاحك…</p>';
   html += '</div></div>';
 
+  html += businessHtml(r);
+
   html += '<div class="result-cta"><h3>بدك نصلح نقطة التعثر؟ احجز استشارة تعريفية مجانية '
     + 'لمدة 30 دقيقة بعد مراجعة الطلب</h3>'
-    + '<a class="btn" href="https://wa.me/963985323170?text='
-    + encodeURIComponent('مرحباً نواف، فحصت موقعي بأداتك وبدي أصلح نقطة التعثر. أطلب استشارة تعريفية مجانية.')
-    + '" target="_blank" rel="noopener">احجز عبر واتساب</a>'
+    + '<a class="btn" data-biz-wa href="' + NAWAF_WA + encodeURIComponent(clientFileText(r))
+    + '" target="_blank" rel="noopener" onclick="track(\'whatsapp_client_file_click\')">احجز عبر واتساب بملف نتيجتك</a>'
+    + '<br><a class="explorer" data-explorer-wa href="' + NAWAF_WA + encodeURIComponent(explorerText(r))
+    + '" target="_blank" rel="noopener" onclick="track(\'explorer_click\')">مو جاهز تشتري؟ اطلب خطوة أولى وحدة بس</a>'
     + '<div class="share-row"><button type="button" onclick="shareResult()">شارك النتيجة</button>'
     + '<button type="button" onclick="copyResult()">انسخ ملخص النتيجة</button>'
     + '<button type="button" onclick="downloadCard()">بطاقة نتيجة كصورة</button>'
@@ -817,6 +1006,8 @@ function render(r) {
 
   window.__lastReport = r;
   $('report').innerHTML = html;
+  track('result_viewed');
+  track('package_suggested');
   if (!r.ai && $('apiKey').value.trim()) {
     diagnose(r, shots)
       .then((ai) => { $('aiBox').innerHTML = aiHtml(ai); })
@@ -836,6 +1027,7 @@ function resultSummary() {
     + '?site=' + encodeURIComponent(site);
 }
 async function shareResult() {
+  track('share_click');
   const text = resultSummary();
   if (navigator.share) {
     try { await navigator.share({ title: 'نتيجة فحص موقعي', text }); return; } catch { /* ألغى المستخدم */ }
@@ -843,6 +1035,7 @@ async function shareResult() {
   copyResult();
 }
 async function copyResult() {
+  track('copy_summary_click');
   try {
     await navigator.clipboard.writeText(resultSummary());
     $('status').textContent = 'اننسخ ملخص النتيجة، الصقه وين ما بدك.';
@@ -852,10 +1045,11 @@ async function copyResult() {
 }
 function contactText() {
   const contact = ($('contactInfo')?.value || '').trim();
-  return resultSummary() + '\n\nبدي التقرير الكامل وخطة الإصلاح.'
+  return clientFileText() + '\n\nوبدي التقرير الكامل وخطة الإصلاح.'
     + (contact ? '\nوسيلة التواصل معي: ' + contact : '');
 }
 function sendViaWhatsApp() {
+  track('whatsapp_client_file_click');
   window.open('https://wa.me/963985323170?text=' + encodeURIComponent(contactText()), '_blank');
 }
 function sendViaEmail() {
@@ -871,6 +1065,7 @@ async function compareRival() {
   const box = $('rivalResult');
   if (!mine || !box) return;
   if (!rivalUrl) { box.innerHTML = '<p class="warn">حط رابط المنافس أولاً.</p>'; return; }
+  track('rival_compare_started');
   $('rivalGo').disabled = true;
   box.innerHTML = '<p class="note"><span class="spinner"></span> الوكيل عم يجرّب موقع المنافس بنفس المهمة…</p>';
   try {
@@ -893,7 +1088,7 @@ async function compareRival() {
     if (rival.score > mine.score) {
       html += '<p style="margin-top:14px">منافسك أسهل على الزبون بهالمهمة بفارق '
         + (rival.score - mine.score) + ' نقطة.</p>'
-        + '<div class="btn-row"><a class="install" target="_blank" rel="noopener" href="' + NAWAF_WA
+        + '<div class="btn-row"><a class="install" target="_blank" rel="noopener" onclick="track(\'whatsapp_rival_gap_click\')" href="' + NAWAF_WA
         + encodeURIComponent('مرحباً نواف، قارنت موقعي ' + mine.finalUrl + ' بمنافس ' + rival.finalUrl
           + ' بأداتك وطلع أعلى مني (' + rival.score + ' مقابل ' + mine.score + '). بدي أصلح الفجوة.')
         + '">صلّح لي الفجوة</a></div>';
@@ -903,7 +1098,9 @@ async function compareRival() {
       html += '<p style="margin-top:14px">تعادل بهالمهمة. الإصلاح الجاهز فوق ممكن يسبقك خطوة.</p>';
     }
     box.innerHTML = html;
+    track('rival_compare_completed');
   } catch (err) {
+    track('rival_compare_failed');
     box.innerHTML = '<p class="warn">' + esc(err.message) + '</p>';
   } finally {
     $('rivalGo').disabled = false;
@@ -924,6 +1121,7 @@ function wrapLines(ctx, text, maxWidth) {
   return lines.slice(0, 5);
 }
 async function downloadCard() {
+  track('result_card_click');
   const r = window.__lastReport;
   if (!r) return;
   const c = document.createElement('canvas');
@@ -973,6 +1171,7 @@ async function downloadCard() {
 
 // تقرير PDF: نافذة طباعة المتصفح بتنسيق نظيف، بلا تخزين خادمي
 function printReport() {
+  track('pdf_report_click');
   const old = document.title;
   document.title = 'تقرير فحص موقعي — نواف البوسطة';
   window.print();
