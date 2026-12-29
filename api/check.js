@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
 
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-'));
   try {
-    const chromium = require('@sparticuz/chromium').default;
+    const chromium = (await import('@sparticuz/chromium')).default;
     process.env.CHROMIUM_PATH = await chromium.executablePath();
     process.env.CHROMIUM_ARGS_JSON = JSON.stringify(chromium.args);
     process.env.SCREENSHOT_JPEG = '1';
