@@ -291,7 +291,8 @@ async function runJourney({ url: rawUrl, task, outDir }) {
     executablePath: findChromium(),
     headless: true,
     proxy,
-    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+    args: ['--no-sandbox', '--disable-dev-shm-usage',
+      ...(process.env.CHROMIUM_ARGS_JSON ? JSON.parse(process.env.CHROMIUM_ARGS_JSON) : [])],
   });
 
   const steps = [];
@@ -306,7 +307,12 @@ async function runJourney({ url: rawUrl, task, outDir }) {
 
   const shot = async (page, name) => {
     const file = path.join(outDir, name);
-    await page.screenshot({ path: file });
+    // على Vercel ترجع اللقطات داخل الرد، فـJPEG مضغوط يبقي الحجم صغيراً
+    if (process.env.SCREENSHOT_JPEG === '1') {
+      await page.screenshot({ path: file, type: 'jpeg', quality: 55 });
+    } else {
+      await page.screenshot({ path: file });
+    }
     screenshots.push(file);
     return path.basename(file);
   };

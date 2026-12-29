@@ -92,7 +92,11 @@ $('form').addEventListener('submit', async (e) => {
 
 function render(r) {
   const shots = {};
-  r.screenshots.forEach((s) => { shots[s.split('/').pop()] = s; });
+  if (Array.isArray(r.screenshots)) {
+    r.screenshots.forEach((s) => { shots[s.split('/').pop()] = s; });
+  } else {
+    Object.assign(shots, r.screenshots);
+  }
   const verdict = r.reached
     ? '<span class="ok">وصلنا: ' + esc(r.reached) + '</span> بعد ' + r.clicks + ' ضغطات'
     : '<span class="bad">تعثرنا:</span> ' + esc(r.stuckPoint);
