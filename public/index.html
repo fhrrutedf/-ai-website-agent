@@ -17,6 +17,12 @@
   input { background:#0d1218; border:1px solid var(--line); border-radius:10px;
           color:var(--text); padding:13px 14px; font-size:16px; width:100%; }
   input:focus { outline:2px solid var(--accent); border-color:transparent; }
+  select { background:#0d1218; border:1px solid var(--line); border-radius:10px;
+           color:var(--text); padding:13px 14px; font-size:16px; width:100%; margin:8px 0; }
+  details input, details button { margin:6px 0; }
+  details button { background:transparent; color:var(--muted); border:1px solid var(--line);
+                   font-size:14px; padding:9px; }
+  summary { cursor:pointer; color:var(--muted); }
   button { background:var(--accent); color:#06240f; border:0; border-radius:10px;
            padding:14px; font-size:17px; font-weight:700; cursor:pointer; }
   button:disabled { opacity:.55; cursor:wait; }
@@ -49,6 +55,20 @@
   <form id="form">
     <input id="url" type="text" inputmode="url" placeholder="رابط الموقع، مثال: example.com" required>
     <input id="task" type="text" placeholder="مهمة الزبون (اختياري): احجز موعداً / اشترِ منتجاً / أنشئ حساباً">
+    <details>
+      <summary>تشخيص ذكي بمفتاحك (اختياري)</summary>
+      <p class="note">حط مفتاح API تبعك من Google AI Studio أو أي مزوّد متوافق مع OpenAI.
+        المفتاح بينحفظ بمتصفحك بس، وما بيمر على خادمنا أبداً: متصفحك بيحكي المزوّد مباشرة.
+        بلا مفتاح بيشتغل الفحص كاملاً بدون التشخيص.</p>
+      <select id="provider">
+        <option value="gemini">Google AI Studio (Gemini)</option>
+        <option value="openai">متوافق مع OpenAI</option>
+      </select>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="مفتاح API تبعك">
+      <input id="model" type="text" placeholder="النموذج">
+      <input id="baseUrl" type="text" placeholder="رابط المزوّد (للمتوافق مع OpenAI فقط)" hidden>
+      <button id="clearKey" type="button">امسح المفتاح من متصفحي</button>
+    </details>
     <button id="go" type="submit">جرّب الموقع كزبون</button>
     <span class="note" id="aiNote"></span>
   </form>
@@ -62,11 +82,92 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
-fetch('/api/health').then(r => r.json()).then(h => {
-  $('aiNote').textContent = h.aiEnabled
-    ? 'التشخيص الذكي مفعّل على هذا الخادم.'
-    : 'التشخيص الذكي غير مفعّل (لا مفتاح على الخادم) — الوكيل واللقطات يعملان كاملاً بدونه.';
-}).catch(() => {});
+const DEFAULT_MODELS = { gemini: 'gemini-3.8-flash', openai: '' };
+for (const id of ['provider', 'apiKey', 'model', 'baseUrl']) {
+  const saved = localStorage.getItem('byok-' + id);
+  if (saved) $(id).value = saved;
+  $(id).addEventListener('change', () => localStorage.setItem('byok-' + id, $(id).value.trim()));
+}
+function syncProvider() {
+  $('baseUrl').hidden = $('provider').value !== 'openai';
+  if (!$('model').value) $('model').placeholder = 'النموذج، مثال: ' + (DEFAULT_MODELS[$('provider').value] || 'اسم النموذج عند مزوّدك');
+}
+$('provider').addEventListener('change', syncProvider);
+syncProvider();
+$('clearKey').addEventListener('click', () => {
+  for (const id of ['provider', 'apiKey', 'model', 'baseUrl']) localStorage.removeItem('byok-' + id);
+  $('apiKey').value = '';
+  $('aiNote').textContent = 'انمسح المفتاح من متصفحك.';
+});
+$('aiNote').textContent = 'الفحص واللقطات مجاناً وبلا مفتاح. التشخيص الذكي اختياري بمفتاحك أنت.';
+
+async function shotBase64(src) {
+  if (src.startsWith('data:')) return src.split(',')[1];
+  const buf = await (await fetch(src)).arrayBuffer();
+  let bin = '';
+  new Uint8Array(buf).forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+async function diagnose(r, shots) {
+  const key = $('apiKey').value.trim();
+  const provider = $('provider').value;
+  const model = $('model').value.trim() || DEFAULT_MODELS[provider];
+  const summary = { url: r.finalUrl, title: r.title, mission: r.mission.label,
+    reached: r.reached, clicks: r.clicks, stuckPoint: r.stuckPoint,
+    frictions: r.frictions, steps: r.steps.map((s) => s.action) };
+  const prompt = 'أنت مستشار أتمتة وتجربة زبون لشركات عربية صغيرة. وكيلنا جرّب هذا الموقع كزبون موبايل. '
+    + 'حلّل النتيجة واللقطات، وأعد JSON فقط: {"verdict":"حكم بجملة","strengths":["..."],'
+    + '"problems":[{"issue":"المشكلة","evidence":"الدليل","cost":"كلفتها على الزبائن"}],'
+    + '"firstStep":"أول إصلاح عملي","automationIdea":"أتمتة تناسب النشاط"}\n\n'
+    + JSON.stringify(summary, null, 2);
+  const images = [];
+  for (const src of Object.values(shots).slice(0, 3)) {
+    try { images.push(await shotBase64(src)); } catch { /* لقطة ناقصة لا توقف التشخيص */ }
+  }
+  let text;
+  if (provider === 'gemini') {
+    const parts = [{ text: prompt },
+      ...images.map((data) => ({ inline_data: { mime_type: 'image/jpeg', data } }))];
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'
+      + encodeURIComponent(model) + ':generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ parts }] }),
+    });
+    if (!res.ok) throw new Error('Google ردّ بـ' + res.status + ' — تأكد من المفتاح والنموذج');
+    const json = await res.json();
+    text = json.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+  } else {
+    const base = ($('baseUrl').value.trim() || 'https://api.openai.com/v1').replace(/\/$/, '');
+    const content = [{ type: 'text', text: prompt },
+      ...images.map((data) => ({ type: 'image_url',
+        image_url: { url: 'data:image/jpeg;base64,' + data } }))];
+    const res = await fetch(base + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+      body: JSON.stringify({ model, messages: [{ role: 'user', content }], temperature: 0.3 }),
+    });
+    if (!res.ok) throw new Error('المزوّد ردّ بـ' + res.status + ' — تأكد من المفتاح والنموذج والرابط');
+    const json = await res.json();
+    text = json.choices?.[0]?.message?.content || '';
+  }
+  const match = text.match(/\{[\s\S]*\}/);
+  if (match) { try { return JSON.parse(match[0]); } catch { /* نص عادي */ } }
+  return { verdict: text.trim() };
+}
+
+function aiHtml(ai) {
+  let html = '<p><b>' + esc(ai.verdict || '') + '</b></p>';
+  if (ai.strengths?.length) html += '<p>نقاط قوة:</p><ul>'
+    + ai.strengths.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+  if (ai.problems?.length) html += '<p>مشاكل:</p><ul>'
+    + ai.problems.map(p => '<li><b>' + esc(p.issue) + '</b> — ' + esc(p.evidence)
+        + '<br><span class="note">' + esc(p.cost) + '</span></li>').join('') + '</ul>';
+  if (ai.firstStep) html += '<p>أول إصلاح: <b>' + esc(ai.firstStep) + '</b></p>';
+  if (ai.automationIdea) html += '<p>فكرة أتمتة: ' + esc(ai.automationIdea) + '</p>';
+  return html;
+}
 
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -124,26 +225,21 @@ function render(r) {
       + r.frictions.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div>';
   }
 
-  html += '<div class="card"><h3>التشخيص الذكي</h3>';
-  if (!r.aiEnabled) {
-    html += '<p class="note">غير مفعّل على هذا الخادم. فعّله بوضع AI_API_KEY وAI_MODEL '
-      + 'في ملف .env (مفتاحك أنت، من أي مزوّد متوافق مع OpenAI API).</p>';
-  } else if (r.aiError) {
-    html += '<p class="warn">فشل التشخيص الذكي: ' + esc(r.aiError) + ' — تقرير الوكيل أعلاه كامل.</p>';
-  } else if (r.ai) {
-    const ai = r.ai;
-    html += '<p><b>' + esc(ai.verdict || '') + '</b></p>';
-    if (ai.strengths?.length) html += '<p>نقاط قوة:</p><ul>'
-      + ai.strengths.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>';
-    if (ai.problems?.length) html += '<p>مشاكل:</p><ul>'
-      + ai.problems.map(p => '<li><b>' + esc(p.issue) + '</b> — ' + esc(p.evidence)
-          + '<br><span class="note">' + esc(p.cost) + '</span></li>').join('') + '</ul>';
-    if (ai.firstStep) html += '<p>أول إصلاح: <b>' + esc(ai.firstStep) + '</b></p>';
-    if (ai.automationIdea) html += '<p>فكرة أتمتة: ' + esc(ai.automationIdea) + '</p>';
-  }
-  html += '</div>';
+  html += '<div class="card"><h3>التشخيص الذكي</h3><div id="aiBox">';
+  if (r.ai) html += aiHtml(r.ai);
+  else if (!$('apiKey').value.trim()) {
+    html += '<p class="note">ما حطيت مفتاح، فهاد تقرير الوكيل بس. حط مفتاحك من '
+      + 'Google AI Studio أو أي مزوّد متوافق مع OpenAI فوق، وارجع افحص، وبيجيك تشخيص ذكي باللقطات.</p>';
+  } else html += '<p class="note">عم نشخّص بمفتاحك…</p>';
+  html += '</div></div>';
 
   $('report').innerHTML = html;
+  if (!r.ai && $('apiKey').value.trim()) {
+    diagnose(r, shots)
+      .then((ai) => { $('aiBox').innerHTML = aiHtml(ai); })
+      .catch((err) => { $('aiBox').innerHTML = '<p class="warn">فشل التشخيص: '
+        + esc(err.message) + ' — تقرير الوكيل أعلاه كامل.</p>'; });
+  }
 }
 </script>
 </body>
