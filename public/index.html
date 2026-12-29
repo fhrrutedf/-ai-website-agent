@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وكيل يجرّب موقعك كزبون — نواف البوسطه</title>
+<title>وكيل يجرّب موقعك كزبون — نواف البوسطة</title>
 <meta name="description" content="وكيل ذكاء اصطناعي يفتح موقعك بمتصفح موبايل حقيقي، يجرّب الحجز أو الشراء أو إنشاء الحساب كزبون، ويرجع لك بلقطات حقيقية وعلامة رحلة ونقطة التعثر. مجاناً وبلا تسجيل.">
 <meta property="og:title" content="شوف موقعك من عيون زبونك">
 <meta property="og:description" content="وكيل يجرّب موقعك كزبون بمتصفح حقيقي ولقطات موبايل، ويوقف قبل أي إرسال نهائي.">
@@ -162,6 +162,24 @@
   footer b{color:var(--ink)}
   .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .privacy{margin-top:18px;font-size:13px;color:var(--muted);max-width:780px}
+
+  /* بعد النتيجة: حجز ومشاركة وتواصل */
+  .result-cta{background:var(--ink);border-radius:var(--radius-lg);padding:30px 26px;margin-top:18px;text-align:center;color:#fff}
+  .result-cta h3{margin:0 0 18px;font-size:clamp(19px,3.6vw,24px);line-height:1.6;color:#fff}
+  .result-cta a.btn{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-family:var(--head);
+                    padding:15px 32px;border-radius:14px;font-size:17px;box-shadow:0 12px 28px rgba(227,30,36,.35)}
+  .result-cta a.btn:hover{background:var(--red-deep);text-decoration:none}
+  .share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .share-row button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;
+                    padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .share-row button:hover{border-color:var(--red);color:var(--red-deep)}
+  .contact-box{margin-top:18px}
+  .contact-box .row{display:flex;gap:10px;flex-wrap:wrap}
+  .contact-box input{flex:1;min-width:220px}
+  .contact-box button.wa{background:var(--wa);color:#fff;border:0;border-radius:14px;padding:15px 26px;
+                         font-size:16px;font-weight:800;cursor:pointer;font-family:var(--head)}
+  .contact-box button.mail{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;
+                           padding:15px 22px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -170,7 +188,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top">
       <span class="logo">◉</span>
-      <span>وكيل يجرّب موقعك كزبون<small>أداة مفتوحة المصدر من نواف البوسطه</small></span>
+      <span>وكيل يجرّب موقعك كزبون<small>أداة مفتوحة المصدر من نواف البوسطة</small></span>
     </a>
     <nav>
       <a href="#how">كيف بيشتغل</a>
@@ -300,7 +318,7 @@
 
   <div class="cta-band">
     <h2>بدك هيك أتمتة لشغلك؟</h2>
-    <p>أنا نواف البوسطه، مدرب ذكاء اصطناعي. ببني أدوات أتمتة ووكلاء للشركات والأفراد،
+    <p>أنا نواف البوسطة، مدرب ذكاء اصطناعي. ببني أدوات أتمتة ووكلاء للشركات والأفراد،
        وبعلّم فرقاً كيف تستخدم الذكاء الاصطناعي بشغلها اليومي.</p>
     <a class="btn" href="https://www.manasadigital.com/" target="_blank" rel="noopener">احجز استشارة من موقعي</a>
   </div>
@@ -309,7 +327,7 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><b>نواف البوسطه</b> — مدرب ذكاء اصطناعي<br>أداة مفتوحة المصدر، جرّبها وانسخها وطوّرها.</div>
+      <div><b>نواف البوسطة</b> — مدرب ذكاء اصطناعي<br>أداة مفتوحة المصدر، جرّبها وانسخها وطوّرها.</div>
       <div class="foot-links">
         <a href="https://www.manasadigital.com/" target="_blank" rel="noopener">manasadigital.com</a>
         <a href="https://github.com/fhrrutedf/-ai-website-agent" target="_blank" rel="noopener">المستودع على GitHub</a>
@@ -494,6 +512,23 @@ function render(r) {
   } else html += '<p class="note">عم نشخّص بمفتاحك…</p>';
   html += '</div></div>';
 
+  html += '<div class="result-cta"><h3>بدك نصلح نقطة التعثر؟ احجز استشارة تعريفية مجانية '
+    + 'لمدة 30 دقيقة بعد مراجعة الطلب</h3>'
+    + '<a class="btn" href="https://wa.me/963985323170?text='
+    + encodeURIComponent('مرحباً نواف، فحصت موقعي بأداتك وبدي أصلح نقطة التعثر. أطلب استشارة تعريفية مجانية.')
+    + '" target="_blank" rel="noopener">احجز عبر واتساب</a>'
+    + '<div class="share-row"><button type="button" onclick="shareResult()">شارك النتيجة</button>'
+    + '<button type="button" onclick="copyResult()">انسخ ملخص النتيجة</button></div></div>';
+
+  html += '<div class="card contact-box"><h3>بدك التقرير الكامل؟</h3>'
+    + '<p class="note">اختياري تماماً، ونتيجتك ظاهرة فوق بلا أي شرط. حط وسيلة تواصل '
+    + '(واتساب أو بريد) واضغط الزر، وبيفتح عندك واتساب أو بريدك برسالة جاهزة فيها ملخص النتيجة، '
+    + 'وأنت بتبعتها بنفسك. ما بنخزّن بياناتك على خادم.</p>'
+    + '<div class="row"><input id="contactInfo" type="text" placeholder="رقم واتساب أو بريدك الإلكتروني">'
+    + '<button type="button" class="wa" onclick="sendViaWhatsApp()">أرسل عبر واتساب</button>'
+    + '<button type="button" class="mail" onclick="sendViaEmail()">أرسل عبر البريد</button></div></div>';
+
+  window.__lastReport = r;
   $('report').innerHTML = html;
   if (!r.ai && $('apiKey').value.trim()) {
     diagnose(r, shots)
@@ -502,6 +537,48 @@ function render(r) {
         + esc(err.message) + ' — تقرير الوكيل أعلاه كامل.</p>'; });
   }
 }
+
+function resultSummary() {
+  const r = window.__lastReport || {};
+  const site = r.finalUrl || $('url').value.trim();
+  const verdict = r.reached ? 'وصل الوكيل إلى: ' + r.reached
+    : 'نقطة التعثر: ' + (r.stuckPoint || 'غير محددة');
+  return 'فحصت موقعي بأداة «وكيل يجرّب موقعك كزبون» من نواف البوسطة.\n'
+    + 'الموقع: ' + site + '\nعلامة الرحلة: ' + r.score + '/100\n' + verdict
+    + '\nجرّب موقعك: ' + location.origin + location.pathname
+    + '?site=' + encodeURIComponent(site);
+}
+async function shareResult() {
+  const text = resultSummary();
+  if (navigator.share) {
+    try { await navigator.share({ title: 'نتيجة فحص موقعي', text }); return; } catch { /* ألغى المستخدم */ }
+  }
+  copyResult();
+}
+async function copyResult() {
+  try {
+    await navigator.clipboard.writeText(resultSummary());
+    $('status').textContent = 'اننسخ ملخص النتيجة، الصقه وين ما بدك.';
+  } catch {
+    $('status').textContent = 'تعذّر النسخ التلقائي من هالمتصفح.';
+  }
+}
+function contactText() {
+  const contact = ($('contactInfo')?.value || '').trim();
+  return resultSummary() + '\n\nبدي التقرير الكامل وخطة الإصلاح.'
+    + (contact ? '\nوسيلة التواصل معي: ' + contact : '');
+}
+function sendViaWhatsApp() {
+  window.open('https://wa.me/963985323170?text=' + encodeURIComponent(contactText()), '_blank');
+}
+function sendViaEmail() {
+  location.href = 'mailto:info@manasadigital.com?subject='
+    + encodeURIComponent('طلب التقرير الكامل لفحص موقعي')
+    + '&body=' + encodeURIComponent(contactText());
+}
+// رابط يحمل موقعاً جاهزاً للفحص: ?site=example.com
+const siteParam = new URLSearchParams(location.search).get('site');
+if (siteParam) $('url').value = siteParam;
 </script>
 </body>
 </html>
