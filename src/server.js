@@ -16,6 +16,44 @@ fs.mkdirSync(OUTPUT, { recursive: true });
 
 let busy = false;
 
+// وضع النشر العام: حدود لكل زائر وسقف يومي حتى لا يُستنزف الخادم الصغير.
+const PUBLIC_MODE = process.env.PUBLIC_MODE === '1';
+const PER_IP_PER_HOUR = Number(process.env.PER_IP_PER_HOUR || 3);
+const MAX_PER_DAY = Number(process.env.MAX_PER_DAY || 100);
+const hits = new Map();
+let dayStamp = '';
+let dayCount = 0;
+
+function clientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  return (Array.isArray(fwd) ? fwd[0] : (fwd || '')).split(',')[0].trim() || req.socket.remoteAddress || '?';
+}
+
+function rateLimited(req) {
+  if (!PUBLIC_MODE) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== dayStamp) { dayStamp = today; dayCount = 0; }
+  if (dayCount >= MAX_PER_DAY) return 'وصلت الأداة لحدّها اليومي، جرّب بكرا';
+  const ip = clientIp(req);
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 3_600_000);
+  if (recent.length >= PER_IP_PER_HOUR) return `الحد ${PER_IP_PER_HOUR} فحوصات بالساعة لكل زائر، جرّب بعد شوي`;
+  recent.push(now);
+  hits.set(ip, recent);
+  dayCount += 1;
+  return null;
+}
+
+function cleanOldRuns() {
+  const cutoff = Date.now() - 3_600_000;
+  for (const name of fs.readdirSync(OUTPUT)) {
+    const dir = path.join(OUTPUT, name);
+    try {
+      if (fs.statSync(dir).mtimeMs < cutoff) fs.rmSync(dir, { recursive: true, force: true });
+    } catch { /* مجلد اختفى أثناء التنظيف */ }
+  }
+}
+
 function sendJson(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(data));
@@ -44,8 +82,11 @@ async function handleCheck(req, res) {
     return sendJson(res, 400, { error: 'طلب غير صالح' });
   }
   if (!body.url) return sendJson(res, 400, { error: 'أدخل رابط الموقع' });
+  const limited = rateLimited(req);
+  if (limited) return sendJson(res, 429, { error: limited });
 
   busy = true;
+  cleanOldRuns();
   try {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     let host = 'site';

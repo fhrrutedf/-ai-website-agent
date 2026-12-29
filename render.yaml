@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ai-website-agent
+    runtime: docker
+    plan: free
+    envVars:
+      - key: PUBLIC_MODE
+        value: "1"
+      - key: PER_IP_PER_HOUR
+        value: "3"
+      - key: MAX_PER_DAY
+        value: "100"
