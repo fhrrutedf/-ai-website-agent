@@ -816,7 +816,8 @@ function clientFileText(r) {
   const qual = window.__qual || {};
   const pkg = packageFor(r, qual);
   const frictions = (r.frictions || []).slice(0, 3);
-  return 'مرحباً نواف، فحصت موقعي بأداتك وبدي نصلح نقطة التعثر.\n'
+  return 'مرحباً نواف، فحصت موقعي بأداتك و'
+    + (r.stuckPoint ? 'بدي نصلح نقطة التعثر.\n' : 'بدي نطوّر الخطوة الجاية بعد نتيجة الفحص.\n')
     + '— ملف عميل من أداة الفحص —\n'
     + 'الموقع: ' + (r.finalUrl || '') + '\n'
     + 'المهمة اللي جرّبها الوكيل: ' + (r.mission?.label || '') + '\n'
@@ -978,7 +979,8 @@ function render(r) {
 
   html += businessHtml(r);
 
-  html += '<div class="result-cta"><h3>بدك نصلح نقطة التعثر؟ احجز استشارة تعريفية مجانية '
+  html += '<div class="result-cta"><h3>' + (r.stuckPoint ? 'بدك نصلح نقطة التعثر؟' : 'بدك الخطوة الجاية لموقعك؟')
+    + ' احجز استشارة تعريفية مجانية '
     + 'لمدة 30 دقيقة بعد مراجعة الطلب</h3>'
     + '<a class="btn" data-biz-wa href="' + NAWAF_WA + encodeURIComponent(clientFileText(r))
     + '" target="_blank" rel="noopener" onclick="track(\'whatsapp_client_file_click\')">احجز عبر واتساب بملف نتيجتك</a>'
