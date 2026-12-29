@@ -27,14 +27,13 @@ module.exports = async (req, res) => {
     return res.status(429).json({ error: 'الحد 3 فحوصات بالساعة لكل زائر، جرّب بعد شوي' });
   }
 
-  const chromium = require('@sparticuz/chromium').default;
-  process.env.CHROMIUM_PATH = await chromium.executablePath();
-  process.env.CHROMIUM_ARGS_JSON = JSON.stringify(chromium.args);
-  process.env.SCREENSHOT_JPEG = '1';
-
-  const { runJourney } = require('../src/agent');
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-'));
   try {
+    const chromium = require('@sparticuz/chromium').default;
+    process.env.CHROMIUM_PATH = await chromium.executablePath();
+    process.env.CHROMIUM_ARGS_JSON = JSON.stringify(chromium.args);
+    process.env.SCREENSHOT_JPEG = '1';
+    const { runJourney } = require('../src/agent');
     const report = await runJourney({ url: body.url, task: body.task || '', outDir });
     const { screenshotPaths, visibleText, ...publicReport } = report;
     const screenshots = {};

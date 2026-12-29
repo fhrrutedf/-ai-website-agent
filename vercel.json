@@ -1,1 +1,10 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","functions":{"api/check.js":{"maxDuration":120,"memory":2048}}}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/check.js": {
+      "maxDuration": 120,
+      "memory": 2048,
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
+    }
+  }
+}
