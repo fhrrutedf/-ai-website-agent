@@ -218,13 +218,13 @@ async function dismissCookieBanner(page) {
 async function fillTestFields(page) {
   const filled = await page.evaluate(() => {
     let count = 0;
-    let firstFilled = null;
     // نموذج الهدف هو الأكبر عادة؛ نماذج النشرة الجانبية لا تعنينا
     const forms = [...document.querySelectorAll('form')];
     const target = forms.sort((a, b) =>
       b.querySelectorAll('input, textarea').length -
       a.querySelectorAll('input, textarea').length)[0];
     if (!target) return 0;
+    target.dataset.agentTargetForm = '1';
     target.querySelectorAll('input, textarea').forEach((f) => {
       const r = f.getBoundingClientRect();
       if (r.width < 4 || r.height < 4) return;
@@ -237,16 +237,57 @@ async function fillTestFields(page) {
         f.value = value;
         f.dispatchEvent(new Event('input', { bubbles: true }));
         f.dispatchEvent(new Event('change', { bubbles: true }));
-        if (!firstFilled) firstFilled = f;
+        if (!target.dataset.agentFirstFilled) {
+          f.dataset.agentFirstFilled = '1';
+          target.dataset.agentFirstFilled = '1';
+        }
         count++;
       }
     });
-    // مرّر للنموذج نفسه حتى تظهر اللقطة ما عبّأناه، لا فراغاً بعد الصفحة
-    target.scrollIntoView({ block: 'start' });
-    window.scrollBy(0, -90); // حساباً للهيدر اللاصق
     return count;
   });
+  if (filled > 0) await scrollFormIntoView(page);
   return filled;
+}
+
+// اللقطة الأخيرة يجب أن تُظهر النموذج المعبأ نفسه، لا أعلى الصفحة.
+// نمرّر فورياً (بلا تمرير ناعم يسرق اللقطة قبل الوصول)، ننتظر استقرار
+// الحركات وأقسام الظهور عند التمرير، ثم نتحقق أن أول حقل معبأ داخل
+// الشاشة فعلاً ونعيد التمرير إن لم يكن.
+async function scrollFormIntoView(page) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const visible = await page.evaluate(() => {
+      const form = document.querySelector('form[data-agent-target-form]');
+      if (!form) return false;
+      const field = form.querySelector('[data-agent-first-filled]') || form;
+      // أوقف التمرير الناعم مؤقتاً حتى لا تُلتقط اللقطة أثناء الحركة
+      document.documentElement.style.scrollBehavior = 'auto';
+      if (document.body) document.body.style.scrollBehavior = 'auto';
+      const r = field.getBoundingClientRect();
+      const headerAllowance = 96; // هيدر لاصق محتمل
+      const targetTop = headerAllowance + 24;
+      if (r.top < targetTop || r.bottom > window.innerHeight - 24) {
+        window.scrollTo({ top: window.scrollY + r.top - targetTop, behavior: 'instant' });
+      }
+      const after = field.getBoundingClientRect();
+      return after.top >= headerAllowance - 8 && after.top < window.innerHeight - 40
+        && after.bottom > headerAllowance;
+    });
+    // مهلة لاستقرار التمرير وحركات الظهور عند التمرير
+    await page.waitForTimeout(attempt === 0 ? 900 : 500);
+    if (visible) {
+      // تحقق أخير بعد الاستقرار: بعض المواقع تعيد التمرير أو تحرّك القسم
+      const still = await page.evaluate(() => {
+        const form = document.querySelector('form[data-agent-target-form]');
+        const field = form && (form.querySelector('[data-agent-first-filled]') || form);
+        if (!field) return false;
+        const r = field.getBoundingClientRect();
+        return r.top >= 80 && r.top < window.innerHeight - 40 && r.bottom > 96;
+      });
+      if (still) return true;
+    }
+  }
+  return false;
 }
 
 function scoreJourney({ reached, clicks, formFields, hasPrice, hasHours, stuck }) {

@@ -19,16 +19,6 @@
 <meta name="author" content="نواف البوسطة">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://check.manasadigital.com/">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"وكيل يجرّب موقعك كزبون","url":"https://check.manasadigital.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ar","isAccessibleForFree":true,"creator":{"@type":"Person","name":"نواف البوسطة","jobTitle":"مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال","url":"https://www.manasadigital.com/"},"publisher":{"@type":"Organization","name":"Manasa Digital","url":"https://www.manasadigital.com/","founder":{"@type":"Person","name":"نواف البوسطة"}},"description":"أداة مجانية تفتح موقعك بمتصفح موبايل حقيقي، تحاول إكمال مهمة كزبون، وتوقف قبل أي إرسال أو دفع، وترجع بلقطات لكل خطوة وعلامة رحلة ونقطة التعثر.","author":{"@type":"Person","name":"نواف البوسطة","jobTitle":"مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال","url":"https://www.manasadigital.com/","worksFor":{"@type":"Organization","name":"Manasa Digital","url":"https://www.manasadigital.com/"}}},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"ما أداة وكيل يجرّب موقعك كزبون؟","acceptedAnswer":{"@type":"Answer","text":"أداة مجانية من نواف البوسطة، مؤسس Manasa Digital، تفتح موقعك بمتصفح موبايل حقيقي وتحاول إكمال مهمة مثل الحجز أو الشراء أو إنشاء حساب، ثم ترجع بلقطات لكل خطوة وعلامة رحلة ونقطة التعثر بالضبط."}},
-{"@type":"Question","name":"لمن هذه الأداة؟","acceptedAnswer":{"@type":"Answer","text":"لأصحاب المواقع والمتاجر والشركات والمعاهد الذين يريدون رؤية تجربة زبونهم الحقيقية على الجوال ومعرفة أين يتعثر قبل إتمام الحجز أو الشراء أو التواصل."}},
-{"@type":"Question","name":"هل ترسل الأداة طلباً أو تدفع عني؟","acceptedAnswer":{"@type":"Answer","text":"لا. الوكيل يوقف قبل أي إرسال نهائي أو دفع أو تسجيل دخول، ويعبّئ النماذج ببيانات تجريبية واضحة فقط."}},
-{"@type":"Question","name":"من بنى هذه الأداة؟","acceptedAnswer":{"@type":"Answer","text":"بناها نواف البوسطة، مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال ومؤسس Manasa Digital، وهي مفتوحة المصدر."}}
-]}]}
-</script>
 <link rel="alternate" type="text/plain" href="https://check.manasadigital.com/llms.txt" title="llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,7 +192,67 @@
                          font-size:16px;font-weight:800;cursor:pointer;font-family:var(--head)}
   .contact-box button.mail{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;
                            padding:15px 22px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+
+  /* إصلاحات جاهزة ومقارنة وقبل/بعد */
+  .fix{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;background:#fff}
+  .fix h4{margin:0 0 6px;font-size:17px;font-family:var(--head)}
+  .fix p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+  .fix pre{background:var(--ink);color:#f5ecee;border-radius:12px;padding:14px;overflow-x:auto;
+           direction:ltr;text-align:left;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  .fix pre.ar{direction:rtl;text-align:right;font-family:var(--body);font-size:14px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .btn-row button,.btn-row a{border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:700;
+                             cursor:pointer;font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn-row button:hover{border-color:var(--red);color:var(--red-deep)}
+  .btn-row a.install{background:var(--wa);color:#fff;border-color:var(--wa)}
+  .btn-row a.install:hover{text-decoration:none;opacity:.92}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:560px){.compare-grid{grid-template-columns:1fr}}
+  .compare-col{border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;background:#fff}
+  .compare-col.win{border-color:var(--wa);background:#f2faf8}
+  .compare-col .score{font-size:42px}
+  .compare-col p{margin:4px 0;color:var(--muted);font-size:14px;word-break:break-word}
+  .rival-row{display:flex;gap:10px;flex-wrap:wrap}
+  .rival-row input{flex:1;min-width:220px;direction:ltr;text-align:left}
+  .rival-row button{background:var(--red);color:#fff;border:0;border-radius:14px;padding:15px 26px;
+                    font-size:16px;font-weight:800;cursor:pointer;font-family:var(--head)}
+  .rival-row button:disabled{opacity:.6;cursor:wait}
+  .step .num{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+             background:var(--red);color:#fff;font-weight:900;font-family:var(--head);font-size:15px}
+  .step .kind{display:inline-block;font-size:12px;font-weight:800;color:var(--red-deep);
+              background:var(--red-soft);border:1px solid var(--line);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+  .ba{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .ba .box{border:1px solid var(--line);border-radius:16px;padding:14px 20px;text-align:center;flex:1;min-width:140px}
+  .ba .arrow{font-size:22px;color:var(--red);font-weight:900}
+  #keyTestResult{display:block;margin-top:9px;font-size:13.5px;line-height:1.8}
+  details .key-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  details .key-field{display:flex;gap:8px;align-items:stretch}
+  details .key-field input{flex:1;min-width:0}
+  details .key-field button.test{white-space:nowrap}
+  details button.test{background:var(--red);color:#fff;border-color:var(--red);font-weight:800}
+  details button.test:disabled{opacity:.6;cursor:wait}
+
+  /* تقرير PDF: نطبع النتيجة بس، بتنسيق نظيف */
+  @media print{
+    header,.hero,main,footer,.result-cta,.contact-box,.no-print{display:none !important}
+    body{line-height:1.6}
+    #report{max-width:none;padding:0}
+    .card{box-shadow:none;break-inside:avoid;margin-top:12px;padding:16px}
+    .step img{width:110px}
+    .fix pre{background:#fff;color:#141414;border:1px solid #ccc}
+    a{color:#141414}
+  }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"وكيل يجرّب موقعك كزبون","url":"https://check.manasadigital.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ar","description":"أداة مجانية تفتح موقعك بمتصفح موبايل حقيقي، تحاول إكمال مهمة كزبون، وتوقف قبل أي إرسال أو دفع، وترجع بلقطات لكل خطوة وعلامة رحلة ونقطة التعثر.","author":{"@type":"Person","name":"نواف البوسطة","jobTitle":"مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال","url":"https://www.manasadigital.com/","worksFor":{"@type":"Organization","name":"Manasa Digital","url":"https://www.manasadigital.com/"}}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"ما أداة وكيل يجرّب موقعك كزبون؟","acceptedAnswer":{"@type":"Answer","text":"أداة مجانية من نواف البوسطة، مؤسس Manasa Digital، تفتح موقعك بمتصفح موبايل حقيقي وتحاول إكمال مهمة مثل الحجز أو الشراء أو إنشاء حساب، ثم ترجع بلقطات لكل خطوة وعلامة رحلة ونقطة التعثر بالضبط."}},
+{"@type":"Question","name":"لمن هذه الأداة؟","acceptedAnswer":{"@type":"Answer","text":"لأصحاب المواقع والمتاجر والشركات والمعاهد الذين يريدون رؤية تجربة زبونهم الحقيقية على الجوال ومعرفة أين يتعثر قبل إتمام الحجز أو الشراء أو التواصل."}},
+{"@type":"Question","name":"هل ترسل الأداة طلباً أو تدفع عني؟","acceptedAnswer":{"@type":"Answer","text":"لا. الوكيل يوقف قبل أي إرسال نهائي أو دفع أو تسجيل دخول، ويعبّئ النماذج ببيانات تجريبية واضحة فقط."}},
+{"@type":"Question","name":"من بنى هذه الأداة؟","acceptedAnswer":{"@type":"Answer","text":"بناها نواف البوسطة، مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال ومؤسس Manasa Digital، وهي مفتوحة المصدر."}}
+]}]}
+</script>
 </head>
 <body>
 
@@ -249,6 +299,12 @@
           <button type="button" class="chip" data-task="أنشئ حساباً">أنشئ حساباً</button>
           <button type="button" class="chip" data-task="تواصل واتساب">تواصل واتساب</button>
         </div>
+        <div class="chips" aria-label="مهام حسب النشاط">
+          <button type="button" class="chip" data-task="احجز موعداً في العيادة">عيادة: احجز موعداً</button>
+          <button type="button" class="chip" data-task="اطلب الآن من المطعم">مطعم: اطلب الآن</button>
+          <button type="button" class="chip" data-task="اشترِ منتجاً من المتجر">متجر: اشترِ منتجاً</button>
+          <button type="button" class="chip" data-task="سجّل في الدورة التدريبية">مركز تدريب: سجّل بالدورة</button>
+        </div>
       </div>
       <details>
         <summary>تشخيص ذكي بمفتاحك (اختياري)</summary>
@@ -270,10 +326,16 @@
           <option value="openrouter">OpenRouter (نماذج مجانية)</option>
           <option value="openai">متوافق مع OpenAI</option>
         </select>
-        <input id="apiKey" type="password" autocomplete="off" placeholder="مفتاح API تبعك">
+        <div class="key-field">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="مفتاح API تبعك">
+          <button id="testKey" type="button" class="test">اختبر مفتاحي</button>
+        </div>
         <input id="model" type="text" placeholder="النموذج">
         <input id="baseUrl" type="text" placeholder="رابط المزوّد (للمتوافق مع OpenAI فقط)" hidden>
-        <button id="clearKey" type="button">امسح المفتاح من متصفحي</button>
+        <div class="key-row">
+          <button id="clearKey" type="button">امسح المفتاح من متصفحي</button>
+        </div>
+        <span id="keyTestResult" class="note"></span>
       </details>
       <button id="go" type="submit">جرّب موقعي كزبون</button>
       <span class="note" id="aiNote"></span>
@@ -354,7 +416,9 @@
        وبعلّم فرقاً كيف تستخدم الذكاء الاصطناعي بشغلها اليومي.</p>
     <a class="btn" href="https://www.manasadigital.com/" target="_blank" rel="noopener">احجز استشارة من موقعي</a>
   </div>
-    <section aria-label="أسئلة شائعة">
+</main>
+
+<section aria-label="أسئلة شائعة">
       <h2>أسئلة شائعة عن الأداة</h2>
       <h3>ما أداة «وكيل يجرّب موقعك كزبون»؟</h3>
       <p>أداة مجانية من نواف البوسطة، مؤسس Manasa Digital، تفتح موقعك بمتصفح موبايل حقيقي وتحاول إكمال مهمة مثل الحجز أو الشراء أو إنشاء حساب أو التواصل واتساب، ثم ترجع بلقطات لكل خطوة وعلامة رحلة ونقطة التعثر بالضبط.</p>
@@ -365,8 +429,6 @@
       <h3>من بنى هذه الأداة؟</h3>
       <p>بناها نواف البوسطة، مدرب ومبرمج أنظمة الذكاء الاصطناعي وأتمتة الأعمال ومؤسس Manasa Digital، وهي مفتوحة المصدر: جرّبها وانسخها وطوّرها.</p>
     </section>
-</main>
-
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -406,6 +468,52 @@ $('clearKey').addEventListener('click', () => {
   $('aiNote').textContent = 'انمسح المفتاح من متصفحك.';
 });
 $('aiNote').textContent = 'الفحص واللقطات مجاناً وبلا مفتاح. التشخيص الذكي اختياري بمفتاحك أنت.';
+
+// اختبار المفتاح قبل الفحص: طلب صغير واحد للمزوّد المختار، من متصفح الزائر مباشرة
+function keyErrorText(status) {
+  if (status === 400) return 'المزوّد رفض الطلب (400) — غالباً اسم النموذج غلط أو المفتاح ناقص.';
+  if (status === 401 || status === 403) return 'المفتاح مرفوض (' + status + ') — تأكد أنك نسخته كاملاً وأنه مفعّل عند المزوّد.';
+  if (status === 404) return 'النموذج غير موجود عند المزوّد (404) — صحّح اسم النموذج أو اتركه فاضياً للافتراضي.';
+  if (status === 429) return 'المفتاح شغال بس الحصة المجانية مزدحمة أو خلصت مؤقتاً (429) — جرّب بعد شوي.';
+  return 'المزوّد ردّ بـ' + status + ' — تأكد من المفتاح والنموذج.';
+}
+$('testKey').addEventListener('click', async () => {
+  const key = $('apiKey').value.trim();
+  const provider = $('provider').value;
+  const model = $('model').value.trim() || DEFAULT_MODELS[provider];
+  const out = $('keyTestResult');
+  if (!key) { out.innerHTML = '<span class="warn">حط مفتاحك أولاً، بعدين اضغط اختبار.</span>'; return; }
+  if (!model) { out.innerHTML = '<span class="warn">اكتب اسم النموذج عند مزوّدك أولاً.</span>'; return; }
+  $('testKey').disabled = true;
+  out.textContent = 'عم نختبر المفتاح بطلب صغير…';
+  try {
+    let res;
+    if (provider === 'gemini') {
+      res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'
+        + encodeURIComponent(model) + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'قل: تمام' }] }],
+          generationConfig: { maxOutputTokens: 5 } }),
+      });
+    } else {
+      const base = (provider === 'openrouter' ? 'https://openrouter.ai/api/v1'
+        : ($('baseUrl').value.trim() || 'https://api.openai.com/v1')).replace(/\/$/, '');
+      res = await fetch(base + '/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+        body: JSON.stringify({ model, messages: [{ role: 'user', content: 'قل: تمام' }], max_tokens: 5 }),
+      });
+    }
+    out.innerHTML = res.ok
+      ? '<span class="ok">مفتاحك شغال.</span> التشخيص الذكي رح يشتغل مع فحصك الجاي.'
+      : '<span class="bad">' + esc(keyErrorText(res.status)) + '</span>';
+  } catch {
+    out.innerHTML = '<span class="bad">ما وصلنا للمزوّد أصلاً — تأكد من اتصالك، أو أن رابط المزوّد صحيح ويسمح بطلبات المتصفح.</span>';
+  } finally {
+    $('testKey').disabled = false;
+  }
+});
 
 async function shotBase64(src) {
   if (src.startsWith('data:')) return src.split(',')[1];
@@ -513,6 +621,98 @@ $('form').addEventListener('submit', async (e) => {
   }
 });
 
+// إصلاح جاهز لكل احتكاك: قوالب حتمية للنسخ، بلا تنفيذ داخل موقع الزائر
+const NAWAF_WA = 'https://wa.me/963985323170?text=';
+function fixFor(problem) {
+  if (/كابتشا|حجب/.test(problem)) return { title: 'خفّف الحجب عن الزبائن الحقيقيين',
+    why: 'الحجب بيوقف الوكيل، وبيوقف زبائناً حقيقيين كمان أحياناً. راجع إعدادات الحماية عند مستضيفك وخلي التحدي يظهر عند الشك بس، مو لكل زائر.', ar: true,
+    code: 'قائمة مراجعة سريعة:\n1) جرّب موقعك من موبايل وشبكة مختلفة، هل تظهر كابتشا؟\n2) خفّف قواعد الحماية عن الصفحات العامة (الرئيسية والخدمات).\n3) خلي الحجز والتواصل بلا تسجيل دخول ولا كابتشا بالخطوة الأولى.' };
+  if (/تسجيل دخول/.test(problem)) return { title: 'خلي الزبون يكمل كضيف',
+    why: 'طلب الحساب قبل الحجز أو الشراء بيوقف ناساً جاهزين يدفعوا. الحساب اختياري بعد إتمام الطلب، مو قبله.', ar: true,
+    code: 'نص جاهز تحت زر الإتمام:\n«ما عندك حساب؟ كمّل كضيف برقم موبايلك بس، وبيوصلك تأكيد الطلب واتساب.»' };
+  if (/واتساب/.test(problem)) return { title: 'زر واتساب عائم برسالة مهيأة',
+    why: 'الزبون ما لازم يدور على الرقم ولا يفكر شو يكتب. بدّل YOUR_NUMBER برقمك بصيغة دولية بلا + وبلا أصفار أولى، والصق الكود قبل وسم إغلاق body.', ar: false,
+    code: '<a href="https://wa.me/YOUR_NUMBER?text=' + encodeURIComponent('مرحباً، بدي استفسر عن خدمة عندكم') + '"\n'
+      + '   target="_blank" rel="noopener" aria-label="تواصل واتساب"\n'
+      + '   style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:9999;background:#075E54;color:#fff;'
+      + 'padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.25)">\n'
+      + '  تواصل واتساب\n</a>' };
+  if (/نموذج|حقول/.test(problem)) return { title: 'نموذج حجز مختصر بثلاثة حقول',
+    why: 'كل حقل زيادة بيخسرك زبائن. الاسم ورقم الموبايل والخدمة بيكفوا للخطوة الأولى، وباقي التفاصيل بمكالمة التأكيد. اربط الإرسال بأداتك أو واتسابك.', ar: false,
+    code: '<form dir="rtl" style="max-width:420px;display:grid;gap:10px;font-family:sans-serif">\n'
+      + '  <input name="name" required placeholder="الاسم">\n'
+      + '  <input name="phone" required inputmode="tel" placeholder="رقم الموبايل (واتساب)">\n'
+      + '  <select name="service" required>\n    <option value="">اختر الخدمة</option>\n    <option>خدمة أولى</option>\n    <option>خدمة ثانية</option>\n  </select>\n'
+      + '  <button type="submit">احجز، وبنأكد معك واتساب</button>\n</form>' };
+  if (/سعر|أسعار/.test(problem)) return { title: 'سعر أو بداية سعر ظاهرة قبل الالتزام',
+    why: 'الزبون اللي ما بيعرف السعر بيأجل أو بيروح لمنافس أوضح. إذا السعر بيختلف، حط «ابتداءً من» بصدق.', ar: true,
+    code: 'نص جاهز جنب كل خدمة:\n«[اسم الخدمة] — ابتداءً من [السعر]، والسعر النهائي بيتحدد بعد المعاينة. احجز استشارتك الأولى من زر الحجز.»' };
+  if (/ساعات|مواعيد|دوام/.test(problem)) return { title: 'ساعات عمل ظاهرة بمسار الحجز',
+    why: 'الزبون بده يعرف إمتى بيقدر يجي قبل ما يلتزم. حط المواعيد جنب زر الحجز وبالتذييل.', ar: true,
+    code: 'نص جاهز:\n«دوامنا: السبت–الخميس، من [الساعة] إلى [الساعة]. الجمعة عطلة.\nالحجز المسبق بيضمن موعدك، وبيوصلك تأكيد واتساب.»' };
+  if (/بطيئ|ثوانٍ حتى الاستقرار/.test(problem)) return { title: 'تسريع الصفحة الأولى',
+    why: 'البطء بيقتل الزيارة قبل ما تبدأ. هاي أسرع ثلاث خطوات بلا إعادة بناء الموقع.', ar: true,
+    code: 'قائمة مراجعة سريعة:\n1) اضغط صور الصفحة الرئيسية وحوّلها WebP بعرض لا يتجاوز 1200px.\n2) أجّل تحميل الفيديوهات والخرائط لحين الضغط عليها.\n3) فعّل التخزين المؤقت والضغط (gzip/brotli) عند المستضيف.' };
+  if (/ضغطات|زر/.test(problem)) return { title: 'شريط إجراء ثابت أسفل الموبايل',
+    why: 'الهدف لازم يكون بضغطة وحدة من أي مكان بالصفحة. بدّل الروابط بروابط الحجز وواتساب عندك.', ar: false,
+    code: '<div dir="rtl" style="position:fixed;bottom:0;inset-inline:0;z-index:9999;display:flex;gap:8px;'
+      + 'padding:10px;background:#fff;border-top:1px solid #eee;font-family:sans-serif">\n'
+      + '  <a href="/booking" style="flex:1;text-align:center;background:#E31E24;color:#fff;padding:14px;'
+      + 'border-radius:12px;font-weight:700;text-decoration:none">احجز موعداً</a>\n'
+      + '  <a href="https://wa.me/YOUR_NUMBER" style="flex:1;text-align:center;background:#075E54;color:#fff;'
+      + 'padding:14px;border-radius:12px;font-weight:700;text-decoration:none">واتساب</a>\n</div>' };
+  if (/حجز/.test(problem)) return { title: 'حجز بضغطة وحدة عبر واتساب',
+    why: 'إذا ما عندك نظام حجز، رسالة مهيأة بتختصر الطريق: الزبون بيضغط وبيلاقي طلبه مكتوباً.', ar: false,
+    code: '<a href="https://wa.me/YOUR_NUMBER?text=' + encodeURIComponent('مرحباً، بدي احجز موعد. الخدمة: … الوقت المناسب: …') + '"\n'
+      + '   target="_blank" rel="noopener"\n'
+      + '   style="display:inline-block;background:#E31E24;color:#fff;padding:14px 28px;border-radius:12px;'
+      + 'font-weight:700;text-decoration:none">احجز موعداً واتساب</a>' };
+  return { title: 'خطوة تالية واحدة واضحة',
+    why: 'كل صفحة بدها إجراء واحد واضح بلغة الزبون، مو قائمة خيارات. هاد النص بيتحط فوق الطية وجنب كل خدمة.', ar: true,
+    code: 'نص جاهز:\n«جاهز تبدأ؟ اضغط زر الحجز واترك رقمك، وبنرجع لك بتأكيد خلال ساعات الدوام.»' };
+}
+function fixesHtml(r) {
+  const problems = [...(r.frictions || [])];
+  if (r.stuckPoint) problems.push(r.stuckPoint);
+  const seen = new Set();
+  const fixes = [];
+  for (const problem of problems) {
+    const fix = fixFor(problem);
+    if (seen.has(fix.title)) continue;
+    seen.add(fix.title);
+    fixes.push({ problem, ...fix });
+  }
+  if (!fixes.length) return '';
+  window.__fixes = fixes;
+  return '<div class="card"><h3>إصلاحات جاهزة، انسخها أو خلّيني ركّبها</h3>'
+    + '<p class="note">كل حل جاهز للنسخ بضغطة، وما بيتنفذ شي داخل موقعك من هون. '
+    + 'بدّل الأماكن المعلّمة (مثل YOUR_NUMBER) ببياناتك قبل التركيب.</p>'
+    + fixes.map((f, i) => '<div class="fix"><h4>' + esc(f.title) + '</h4>'
+      + '<p>المشكلة: ' + esc(f.problem) + '<br>' + esc(f.why) + '</p>'
+      + '<pre class="' + (f.ar ? 'ar' : '') + '">' + esc(f.code) + '</pre>'
+      + '<div class="btn-row no-print"><button type="button" onclick="copyFix(' + i + ', this)">انسخ الحل</button>'
+      + '<a class="install" target="_blank" rel="noopener" href="' + NAWAF_WA
+      + encodeURIComponent('مرحباً نواف، فحصت موقعي ' + (r.finalUrl || '') + ' بأداتك، وبدي تركّب لي حل: '
+        + f.title + ' (المشكلة: ' + f.problem + ')') + '">ركّبها لي</a></div></div>').join('')
+    + '</div>';
+}
+async function copyFix(i, btn) {
+  const code = (window.__fixes || [])[i]?.code || '';
+  try {
+    await navigator.clipboard.writeText(code);
+    btn.textContent = 'اننسخ الحل';
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    btn.textContent = 'اننسخ الحل';
+  }
+  setTimeout(() => { btn.textContent = 'انسخ الحل'; }, 2500);
+}
+
 function render(r) {
   const shots = {};
   if (Array.isArray(r.screenshots)) {
@@ -524,7 +724,32 @@ function render(r) {
     ? '<span class="ok">وصلنا: ' + esc(r.reached) + '</span> بعد ' + r.clicks + ' ضغطات'
     : '<span class="bad">تعثرنا:</span> ' + esc(r.stuckPoint);
 
-  let html = '<div class="card"><div class="score">' + r.score + '<small>/100 علامة الرحلة</small></div>'
+  // قبل/بعد: آخر نتيجة لنفس الموقع محفوظة بمتصفح الزائر بس
+  let host = '';
+  try { host = new URL(r.finalUrl).hostname; } catch { /* رابط غريب */ }
+  let prev = null;
+  if (host) {
+    try { prev = JSON.parse(localStorage.getItem('last-check-' + host) || 'null'); } catch { prev = null; }
+    localStorage.setItem('last-check-' + host, JSON.stringify({
+      score: r.score, stuckPoint: r.stuckPoint, reached: r.reached, at: new Date().toISOString(),
+    }));
+  }
+  const prevVerdict = prev ? (prev.reached ? 'وصل: ' + prev.reached : 'تعثر: ' + (prev.stuckPoint || 'غير محدد')) : '';
+  const nowVerdict = r.reached ? 'وصل: ' + r.reached : 'تعثر: ' + (r.stuckPoint || 'غير محدد');
+  const beforeAfter = prev
+    ? '<div class="card"><h3>قبل / بعد على نفس الموقع</h3><div class="ba">'
+      + '<div class="box"><div class="score" style="font-size:38px">' + prev.score + '<small>/100</small></div>'
+      + '<p class="note">الفحص السابق<br>' + esc(prevVerdict) + '</p></div>'
+      + '<div class="arrow">←</div>'
+      + '<div class="box"><div class="score" style="font-size:38px">' + r.score + '<small>/100</small></div>'
+      + '<p class="note">هالفحص<br>' + esc(nowVerdict) + '</p></div></div>'
+      + '<p class="note">' + (r.score > prev.score ? 'العلامة تحسنت عن الفحص السابق.'
+          : r.score < prev.score ? 'العلامة تراجعت عن الفحص السابق، شوف الاحتكاكات تحت.'
+          : 'العلامة نفسها مثل الفحص السابق.')
+      + ' المقارنة محفوظة بمتصفحك أنت بس.</p></div>'
+    : '';
+
+  let html = beforeAfter + '<div class="card"><div class="score">' + r.score + '<small>/100 علامة الرحلة</small></div>'
     + '<p>المهمة: <b>' + esc(r.mission.label) + '</b> — ' + verdict + '</p>'
     + '<p class="note">' + esc(r.title) + ' · ' + esc(r.finalUrl)
     + ' · زمن الاستقرار ' + (r.loadMs / 1000).toFixed(1) + ' ثوانٍ</p>'
@@ -532,20 +757,30 @@ function render(r) {
         '<tr><td>' + esc(f.label) + '</td><td>' + f.points + '/' + f.max + '</td></tr>').join('')
     + '</table></div>';
 
-  html += '<div class="card"><h3>خطوات الرحلة واللقطات</h3><div class="steps">'
-    + r.steps.map((s) => '<div class="step">'
+  const stepKind = (a) => a.startsWith('ضغطنا') ? 'ضغط الوكيل'
+    : a.startsWith('عبّأنا') ? 'عبّى ووقف قبل الإرسال'
+    : a.startsWith('وجدنا') ? 'شاهد وتوقف'
+    : a.startsWith('أغلقنا') ? 'تعامل مع بانر'
+    : 'شاهد كزبون';
+  html += '<div class="card"><h3>قصة الرحلة خطوة خطوة، باللقطات</h3><div class="steps">'
+    + r.steps.map((s, i) => '<div class="step"><div class="num">' + (i + 1) + '</div>'
         + (s.screenshot && shots[s.screenshot]
             ? '<img src="' + shots[s.screenshot] + '" alt="لقطة موبايل حقيقية">'
             : '')
-        + '<div><p>' + esc(s.action) + '</p>'
+        + '<div><span class="kind">' + stepKind(s.action) + '</span><p>' + esc(s.action) + '</p>'
         + (s.detail ? '<p class="detail">' + esc(s.detail) + '</p>' : '')
         + '</div></div>').join('')
-    + '</div></div>';
+    + '</div><p style="margin-top:16px">' + (r.reached
+        ? '<span class="ok">نهاية القصة:</span> الوكيل وصل إلى ' + esc(r.reached) + ' ووقف قبل أي إرسال.'
+        : '<span class="bad">نهاية القصة:</span> الوكيل توقف عند: ' + esc(r.stuckPoint || 'نقطة غير محددة') + '.')
+    + '</p></div>';
 
   if (r.frictions.length) {
     html += '<div class="card"><h3>احتكاكات لاحظها الوكيل</h3><ul>'
       + r.frictions.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div>';
   }
+
+  html += fixesHtml(r);
 
   html += '<div class="card"><h3>التشخيص الذكي</h3><div id="aiBox">';
   if (r.ai) html += aiHtml(r.ai);
@@ -561,7 +796,9 @@ function render(r) {
     + encodeURIComponent('مرحباً نواف، فحصت موقعي بأداتك وبدي أصلح نقطة التعثر. أطلب استشارة تعريفية مجانية.')
     + '" target="_blank" rel="noopener">احجز عبر واتساب</a>'
     + '<div class="share-row"><button type="button" onclick="shareResult()">شارك النتيجة</button>'
-    + '<button type="button" onclick="copyResult()">انسخ ملخص النتيجة</button></div></div>';
+    + '<button type="button" onclick="copyResult()">انسخ ملخص النتيجة</button>'
+    + '<button type="button" onclick="downloadCard()">بطاقة نتيجة كصورة</button>'
+    + '<button type="button" onclick="printReport()">تقرير PDF</button></div></div>';
 
   html += '<div class="card contact-box"><h3>بدك التقرير الكامل؟</h3>'
     + '<p class="note">اختياري تماماً، ونتيجتك ظاهرة فوق بلا أي شرط. حط وسيلة تواصل '
@@ -570,6 +807,13 @@ function render(r) {
     + '<div class="row"><input id="contactInfo" type="text" placeholder="رقم واتساب أو بريدك الإلكتروني">'
     + '<button type="button" class="wa" onclick="sendViaWhatsApp()">أرسل عبر واتساب</button>'
     + '<button type="button" class="mail" onclick="sendViaEmail()">أرسل عبر البريد</button></div></div>';
+
+  html += '<div class="card no-print"><h3>قارن موقعك بمنافس</h3>'
+    + '<p class="note">حط رابط منافسك، والوكيل بيجرّب عنده نفس المهمة «' + esc(r.mission.label)
+    + '» وبيعرض العلامتين جنباً. تنبيه: المقارنة فحص ثانٍ وبتستهلك واحداً من حد الفحوصات بالساعة.</p>'
+    + '<div class="rival-row"><input id="rivalUrl" type="text" inputmode="url" placeholder="competitor.com">'
+    + '<button type="button" id="rivalGo" onclick="compareRival()">قارن</button></div>'
+    + '<div id="rivalResult"></div></div>';
 
   window.__lastReport = r;
   $('report').innerHTML = html;
@@ -619,6 +863,122 @@ function sendViaEmail() {
     + encodeURIComponent('طلب التقرير الكامل لفحص موقعي')
     + '&body=' + encodeURIComponent(contactText());
 }
+
+// مقارنة منافس بنفس المهمة: فحص ثانٍ عبر نفس النقطة، والعرض جنباً لجنب
+async function compareRival() {
+  const mine = window.__lastReport;
+  const rivalUrl = ($('rivalUrl')?.value || '').trim();
+  const box = $('rivalResult');
+  if (!mine || !box) return;
+  if (!rivalUrl) { box.innerHTML = '<p class="warn">حط رابط المنافس أولاً.</p>'; return; }
+  $('rivalGo').disabled = true;
+  box.innerHTML = '<p class="note"><span class="spinner"></span> الوكيل عم يجرّب موقع المنافس بنفس المهمة…</p>';
+  try {
+    const res = await fetch('/api/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: rivalUrl, task: mine.mission.label }),
+    });
+    const rival = await res.json();
+    if (!res.ok) throw new Error(rival.error || 'تعذّرت مقارنة المنافس');
+    const col = (label, r, win) => '<div class="compare-col' + (win ? ' win' : '') + '">'
+      + '<p><b>' + esc(label) + '</b></p><div class="score">' + r.score + '<small>/100</small></div>'
+      + '<p>' + esc(r.finalUrl) + '</p>'
+      + '<p>الضغطات: ' + r.clicks + '</p>'
+      + '<p>' + (r.reached ? '<span class="ok">وصل:</span> ' + esc(r.reached)
+                            : '<span class="bad">تعثر:</span> ' + esc(r.stuckPoint || 'غير محدد')) + '</p></div>';
+    let html = '<div class="compare-grid">'
+      + col('موقعك', mine, mine.score > rival.score)
+      + col('المنافس', rival, rival.score > mine.score) + '</div>';
+    if (rival.score > mine.score) {
+      html += '<p style="margin-top:14px">منافسك أسهل على الزبون بهالمهمة بفارق '
+        + (rival.score - mine.score) + ' نقطة.</p>'
+        + '<div class="btn-row"><a class="install" target="_blank" rel="noopener" href="' + NAWAF_WA
+        + encodeURIComponent('مرحباً نواف، قارنت موقعي ' + mine.finalUrl + ' بمنافس ' + rival.finalUrl
+          + ' بأداتك وطلع أعلى مني (' + rival.score + ' مقابل ' + mine.score + '). بدي أصلح الفجوة.')
+        + '">صلّح لي الفجوة</a></div>';
+    } else if (mine.score > rival.score) {
+      html += '<p style="margin-top:14px">موقعك أسهل على الزبون من منافسك بهالمهمة. شارك النتيجة وخلي الفارق يكبر.</p>';
+    } else {
+      html += '<p style="margin-top:14px">تعادل بهالمهمة. الإصلاح الجاهز فوق ممكن يسبقك خطوة.</p>';
+    }
+    box.innerHTML = html;
+  } catch (err) {
+    box.innerHTML = '<p class="warn">' + esc(err.message) + '</p>';
+  } finally {
+    $('rivalGo').disabled = false;
+  }
+}
+
+// بطاقة نتيجة كصورة ستوري، بتتولد بـcanvas بمتصفح الزائر
+function wrapLines(ctx, text, maxWidth) {
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const trial = line ? line + ' ' + w : w;
+    if (ctx.measureText(trial).width > maxWidth && line) { lines.push(line); line = w; }
+    else line = trial;
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, 5);
+}
+async function downloadCard() {
+  const r = window.__lastReport;
+  if (!r) return;
+  const c = document.createElement('canvas');
+  c.width = 1080; c.height = 1920;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 1080, 1920);
+  ctx.fillStyle = '#FFF0F2'; ctx.fillRect(0, 0, 1080, 560);
+  ctx.fillStyle = '#E31E24'; ctx.fillRect(0, 1800, 1080, 120);
+  ctx.direction = 'rtl'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#141414';
+  ctx.font = '800 54px Cairo, sans-serif';
+  ctx.fillText('وكيل جرّب موقعي كزبون', 540, 220);
+  ctx.font = '400 40px Almarai, sans-serif';
+  ctx.fillStyle = '#5C5053';
+  ctx.fillText(r.finalUrl || '', 540, 310);
+  ctx.fillStyle = '#E31E24';
+  ctx.font = '900 330px Cairo, sans-serif';
+  ctx.fillText(String(r.score), 540, 920);
+  ctx.fillStyle = '#5C5053';
+  ctx.font = '700 46px Almarai, sans-serif';
+  ctx.fillText('علامة رحلة الزبون من 100', 540, 1010);
+  ctx.fillStyle = '#141414';
+  ctx.font = '700 48px Almarai, sans-serif';
+  const verdict = r.reached ? 'وصل الوكيل إلى: ' + r.reached
+    : 'نقطة التعثر: ' + (r.stuckPoint || 'غير محددة');
+  wrapLines(ctx, verdict, 880).forEach((line, i) => ctx.fillText(line, 540, 1180 + i * 78));
+  ctx.fillStyle = '#5C5053';
+  ctx.font = '400 42px Almarai, sans-serif';
+  ctx.fillText('المهمة: ' + (r.mission?.label || ''), 540, 1620);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 46px Cairo, sans-serif';
+  ctx.fillText('نواف البوسطة — check.manasadigital.com', 540, 1878);
+  const blob = await new Promise((resolve) => c.toBlob(resolve, 'image/png'));
+  if (!blob) { $('status').textContent = 'تعذّر توليد الصورة بهالمتصفح.'; return; }
+  const file = new File([blob], 'result-card.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'نتيجة فحص موقعي' }); return; }
+    catch { /* ألغى المستخدم، ننزّلها بدل المشاركة */ }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'result-card.png';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $('status').textContent = 'نزلت بطاقة النتيجة كصورة، انشرها ستوري أو منشوراً.';
+}
+
+// تقرير PDF: نافذة طباعة المتصفح بتنسيق نظيف، بلا تخزين خادمي
+function printReport() {
+  const old = document.title;
+  document.title = 'تقرير فحص موقعي — نواف البوسطة';
+  window.print();
+  setTimeout(() => { document.title = old; }, 500);
+}
+
 // رابط يحمل موقعاً جاهزاً للفحص: ?site=example.com
 const siteParam = new URLSearchParams(location.search).get('site');
 if (siteParam) $('url').value = siteParam;
